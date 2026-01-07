@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>I'm an Indian Farmer - Smart Farming Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f5f7fb;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ====== NAVBAR ====== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 76, 35, 0.96); /* dark green */
+      color: #fff;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 1.2rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .brand i {
+      font-size: 1.2rem;
+      color: #ffed4a;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a span {
+      font-size: 0.8rem;
+    }
+
+    .nav-links a:hover {
+      background: #f5f7fb;
+      color: #0f4c23;
+    }
+
+    .pill-primary {
+      background: #ffb703;
+      color: #1b1b1b;
+    }
+
+    .pill-primary:hover {
+      background: #ffd166;
+      color: #1b1b1b;
+    }
+
+    /* ====== LAYOUT ====== */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4.5rem 1.2rem 3rem; /* top padding for navbar */
+    }
+
+    section {
+      margin-bottom: 3.2rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 0.8rem;
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .hero-left h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #0f4c23;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-left h1 span {
+      color: #008b4a;
+    }
+
+    .hero-left p {
+      font-size: 0.98rem;
+      color: #444;
+      margin-bottom: 1.2rem;
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: #0f4c23;
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00b35a, #74c69d);
+      color: white;
+      box-shadow: 0 4px 12px rgba(0, 179, 90, 0.35);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: white;
+      color: #0f4c23;
+      border: 1px solid #0f4c23;
+    }
+
+    .btn-outline:hover {
+      background: #e7f7ed;
+    }
+
+    .hero-meta {
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: 0.3rem;
+    }
+
+    .hero-right {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+      min-height: 260px;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.15)
+      );
+    }
+
+    .hero-badge {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f4c23;
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-badge i {
+      color: #ffb703;
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 20px;
+      left: 18px;
+      right: 18px;
+      color: #fff;
+    }
+
+    .hero-caption h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-caption p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    /* ====== ABOUT / FEATURES ====== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      color: #333;
+    }
+
+    .about-list li {
+      list-style: none;
+      font-size: 0.9rem;
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+
+    .about-list i {
+      color: #00b35a;
+      margin-top: 0.15rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      border-top: 3px solid #0f4c23;
+    }
+
+    .feature-card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+      color: #0f4c23;
+    }
+
+    .feature-card p {
+      font-size: 0.86rem;
+      color: #555;
+    }
+
+    /* ====== GALLERY ====== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      position: relative;
+      min-height: 160px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.93;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .gallery-item span {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+      opacity: 1;
+    }
+
+    /* ====== CONTACT ====== */
+    .contact-card {
+      background: #0f4c23;
+      color: #f9fff9;
+      border-radius: 16px;
+      padding: 1.3rem 1.4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .contact-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .contact-card p {
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+    }
+
+    .contact-info div {
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .contact-info i {
+      width: 18px;
+      text-align: center;
+      color: #ffb703;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      text-align: center;
+      padding: 1rem 0 1.2rem;
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    footer span {
+      color: #0f4c23;
+      font-weight: 600;
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 800px) {
+      .hero,
+      .about-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <i class="fa-solid fa-seedling"></i>
+        I'm an Indian Farmer
+      </div>
+      <nav class="nav-links">
+        <a href="createuser.html" class="pill-primary">
+          <i class="fa-solid fa-user-plus"></i><span>Register</span>
+        </a>
+        <a href="adminlogin.html">
+          <i class="fa-solid fa-user-tie"></i><span>Admin Login</span>
+        </a>
+        <a href="login.html">
+          <i class="fa-solid fa-user"></i><span>User Login</span>
+        </a>
+        <a href="#contact">
+          <i class="fa-solid fa-envelope"></i><span>Contact</span>
+        </a>
+        <a href="#photos">
+          <i class="fa-solid fa-image"></i><span>Photos</span>
+        </a>
+        <a href="#about">
+          <i class="fa-solid fa-circle-info"></i><span>About</span>
+        </a>
+        <a href="tools.jsp">
+          <i class="fa-solid fa-house"></i><span>tools</span>
+        </a>
+        <a href="index.html">
+          <i class="fa-solid fa-house"></i><span>Home</span>
+        </a>
+       
+        <!-- <a href="task.jsp">
+          <i class="fa-solid fa-house"></i><span>task</span>
+        </a> -->
+        <!-- <a href="skill.jsp">
+          <i class="fa-solid fa-house"></i><span>skill</span>
+        </a> -->
+        <!-- <a href="electronics.jsp">
+          <i class="fa-solid fa-house"></i><span>electronics</span>
+        </a> -->
+        <!-- <a href="AddToCart.jsp">
+          <i class="fa-solid fa-house"></i><span>AddToCard</span>
+        </a> -->
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-left">
+        <p class="tagline">Smart Farming • Better Decisions • Better Life</p>
+        <h1>Empowering <span>Indian Farmers</span></h1>
+        <p>
+          “I'm an Indian Farmer” ek simple web platform hai jo kisan ko
+          <b>weather updates</b>, <b>market prices</b> aur <b>smart farming
+          tools</b> ek jagah par deta hai. Yahan se aap
+          registration karke apne account se secure login kar sakte ho.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="createuser.html" class="btn btn-primary">
+            <i class="fa-solid fa-user-plus"></i> Register Now
+          </a>
+          <a href="login.html" class="btn btn-outline">
+            <i class="fa-solid fa-right-to-bracket"></i> User Login
+          </a>
+          <a href="adminlogin.html" class="btn btn-outline">
+            <i class="fa-solid fa-user-tie"></i> Admin Login
+          </a>
+        </div>
+
+        <p class="hero-meta">
+          Secure login • Centralized farmer data • Easy to use on mobile & desktop
+        </p>
+      </div>
+
+      <div class="hero-right">
+        <img
+          src="https://images.unsplash.com/photo-1492496913980-501348b61469?auto=format&fit=crop&w=1100&q=80"
+          alt="Farmer and field"
+        />
+        <div class="hero-overlay"></div>
+        <div class="hero-badge">
+          <i class="fa-solid fa-cloud-sun"></i>
+          Real-time info for real farmers
+        </div>
+        <div class="hero-caption">
+          <h2>Smart decisions from your field</h2>
+          <p>Weather, prices & best practices – sab ek hi platform par available.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT + FEATURES -->
+    <section id="about">
+      <h2 class="section-title">About the Project</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Ye project ka main goal hai ki Indian farmers ko technology ke zariye
+            sahi information time par mile – taaki unka risk kam ho aur income
+            stable rahe. Is platform se:
+          </p>
+          <ul class="about-list">
+            <li><i class="fa-solid fa-leaf"></i> 
+              Local weather updates aur seasonal alerts mil sakte hain.
+            </li>
+            <li><i class="fa-solid fa-indian-rupee-sign"></i>
+              Market price aur mandi rate dekh kar better selling decision le sakte hain.
+            </li>
+            <li><i class="fa-solid fa-droplet"></i>
+              Smart farming tools, irrigation ideas aur best practices share ki jaa sakti hain.
+            </li>
+            <li><i class="fa-solid fa-lock"></i>
+              Farmer registration, secure sign-in aur admin monitoring available hai.
+            </li>
+          </ul>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Smart Weather</h3>
+            <p>
+              Mausam ka sahi idea crop planning aur irrigation ke liye bohot zaroori hai.
+              Yahan se farmers ko timely weather information milti hai.
+            </p>
+          </div>
+          <div class="feature-card">
+            <h3>Market Insights</h3>
+            <p>
+              Alag–alag markets ke prices dekh kar farmer apna produce
+              bechne ke liye best place choose kar sakta hai.
+            </p>
+          </div>
+          <div class="feature-card">
+            <h3>Simple & Mobile Friendly</h3>
+            <p>
+              UI purposely simple rakha gaya hai – taaki smartphone se bhi
+              easily koi farmer use kar sake.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTOS / GALLERY -->
+    <section id="photos">
+      <h2 class="section-title">Farm Life & Smart Practices</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=80"
+            alt="Field"
+          />
+          <span>Healthy Fields</span>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80"
+            alt="Market"
+          />
+          <span>Agri Market</span>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1600679472291-d1a56f2c0235?auto=format&fit=crop&w=900&q=80"
+            alt="Irrigation"
+          />
+          <span>Smart Irrigation</span>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80"
+            alt="Drone farming"
+          />
+          <span>Modern Techniques</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title">Contact & Support</h2>
+      <div class="contact-card">
+        <div>
+          <h3>Suggestions & Feedback</h3>
+          <p>
+            Agar aapko lagta hai ki koi feature add karna chahiye
+            ya kuch support chahiye, to niche diye gaye contact details
+            par reach out kar sakte hain.
+          </p>
+        </div>
+        <div class="contact-info">
+          <div><i class="fa-solid fa-location-dot"></i> Nikhil Shinde</div>
+          <div><i class="fa-solid fa-phone"></i> +91 8999633901</div>
+          <div><i class="fa-solid fa-envelope"></i> ns9325560598@gmail.com</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 <span>I'm an Indian Farmer</span> • Smart Farming for Well Living
+  </footer>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login - I'm an Indian Farmer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,400,600">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Montserrat", Arial, sans-serif;
+            background-image: url("https://images.unsplash.com/photo-1474308371634-c715850e8d8b");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Top nav */
+        .top-nav {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 10px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            color: #fff;
+        }
+
+        .top-nav .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-nav img.logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .top-nav .title-text {
+            display: flex;
+            flex-direction: column;
+            font-size: 13px;
+        }
+
+        .top-nav .title-text span:first-child {
+            font-weight: 600;
+        }
+
+        .top-nav .title-text span:last-child {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        .top-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 18px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .top-nav a {
+            color: #f1f1f1;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .top-nav a:hover {
+            color: #ffd54f;
+        }
+
+        /* Page layout */
+        .page-wrapper {
+            min-height: 100vh;
+            padding-top: 90px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            width: 95%;
+            max-width: 430px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            padding: 25px 28px 30px;
+        }
+
+        .login-card h2 {
+            text-align: center;
+            margin: 0 0 6px;
+            color: #222;
+        }
+
+        .login-card .subtitle {
+            text-align: center;
+            font-size: 12px;
+            margin-bottom: 18px;
+            color: #666;
+        }
+
+        .alert {
+            display: none;
+            margin-bottom: 12px;
+            padding: 8px 10px;
+            background: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #c62828;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-top: 10px;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 13px;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #43a047;
+        }
+
+        .btn-primary {
+            margin-top: 18px;
+            width: 100%;
+            padding: 9px;
+            border-radius: 4px;
+            border: none;
+            background: #2e7d32;
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #1b5e20;
+        }
+
+        .links {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .links a {
+            color: #2e7d32;
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-note {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 11px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Navbar -->
+<div class="top-nav">
+    <div class="logo-area">
+        <img class="logo"
+             src="https://pngimage.net/wp-content/uploads/2018/06/namaskar-images-png-6.png"
+             alt="Logo">
+        <div class="title-text">
+            <span>I'm an Indian Farmer</span>
+            <span>Admin Portal</span>
+        </div>
+    </div>
+    <ul>
+        <li><a href="index.html"><i class="fa fa-home"></i> Home</a></li>
+        <li><a href="login.html"><i class="fa fa-user"></i> User Login</a></li>
+        <li><a href="createuser.html"><i class="fa fa-user-plus"></i> Register</a></li>
+    </ul>
+</div>
+
+<!-- Main content -->
+<div class="page-wrapper">
+    <div class="login-card">
+        <h2>Admin Login</h2>
+        <div class="subtitle">Authorized access only</div>
+
+        <!-- Error message (JS se show hoga) -->
+        <div id="errorBox" class="alert">
+            <b>Invalid admin username or password.</b><br>
+            Please check your credentials and try again.
+        </div>
+
+        <!--  FORM: names must match AdminLogin servlet  -->
+        <form action="AdminLogin" method="post">
+            <label for="uname">Admin Username</label>
+            <input type="text" id="uname" name="uname" class="input-field" required>
+
+            <label for="pass">Password</label>
+            <input type="password" id="pass" name="pass" class="input-field" required>
+
+            <button type="submit" class="btn-primary">Login</button>
+        </form>
+
+        <div class="links">
+            <p>Not an admin? <a href="login.html">Go to User Login</a></p>
+            <p><a href="index.html">← Back to Home</a></p>
+        </div>
+
+        <div class="footer-note">
+            © 2025 | Project | Admin Access only
+        </div>
+    </div>
+</div>
+
+<script>
+    // URL me ?error=1 ho to red alert show karo
+    (function () {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("error") === "1") {
+            document.getElementById("errorBox").style.display = "block";
+        }
+    })();
+</script>
+</body>
+</html>

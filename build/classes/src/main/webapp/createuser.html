@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Adding user</title>
+
+<style type="text/css">
+Body {
+	text-align: center;
+	width: 25%, 25%;
+	border-color: white;
+	background-repeat: no-repeat;
+	margin: 200px;
+	background-size: cover;
+	color: black;
+	background-image:
+		url(https://images.unsplash.com/uploads/1411451635098130bb10f/8609bf40?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&dl=ales-krivec-D4CM6abWxX4-unsplash.jpg);
+}
+
+footer {
+	text-align: center;
+	padding: 5px;
+	background-color: black;
+	color: whitesmoke;
+	position: fixed;
+	left: 0;
+	bottom: 0;
+	right: 0;
+}
+
+#main {
+	width: 550px;
+	height: 230spx;
+	margin-left: auto;
+	margin-right: auto;
+	border-radius: 5px;
+	padding-left: 10px;
+	margin-top: 150px;
+	border-top: 3px double #f1f1f1;
+	border-bottom: 3px double #f1f1f1;
+	padding-top: 20px;
+}
+
+.container {
+	background-color: Moccasin;
+	padding: 200px;
+	
+	text-align: center;
+}
+</style>
+</head>
+<body>
+
+	<!-- Main div code -->
+	<div id="main">
+		<div class="h-tag">
+			<h2>Registration</h2>
+		</div>
+		<!-- Login box -->
+		<div class="container">
+
+			
+
+
+			<form method="post" action="CreateUserServlet" class="card">
+				<div class="field">
+					<label for="uname">User Name</label>
+					<input type="text" id="uname" name="uname" required>
+				</div>
+			<br>
+				<div class="field">
+					<label for="email">Email</label>
+					<input type="email" id="email" name="email" required>
+				</div>
+			<br> 
+				<div class="field">
+					<label for="gender">Gender</label>
+					<select id="gender" name="gender">
+						<option value="Male">Male</option>
+						<option value="Female">Female</option>
+						<option value="Other">Other</option>
+					</select>
+				</div>
+			<br>
+				<div class="field">
+					<label for="phone">Phone</label>
+					<input type="text" id="phone" name="phone" required>
+				</div>
+			<br>
+				<div class="field">
+					<label for="pass">Password</label>
+					<input type="password" id="pass" name="pass" required>
+				</div>
+			
+				<button type="submit" class="btn-primary">Register</button>
+			</form>
+				
+				
+
+
+</div>
+</div>
+				<footer>
+
+                     <h3>2025</h3>
+					<h4>farmer Registration</h4>
+
+				</footer>
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - I'm an Indian Farmer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Fonts + Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,400,600">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Montserrat", Arial, sans-serif;
+            background: linear-gradient(135deg, #0c5f2c, #1f8a3b);
+            color: #f1f1f1;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* TOP NAVBAR */
+        .top-nav {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            padding: 10px 24px;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 999;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-area img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            font-size: 13px;
+        }
+
+        .logo-text span:first-child {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span:last-child {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+        }
+
+        .nav-links a {
+            color: #f1f1f1;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* PAGE WRAPPER */
+        .page-wrapper {
+            padding-top: 70px; /* space for nav */
+            padding-bottom: 30px;
+        }
+
+        .page-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 18px;
+        }
+
+        .page-header {
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .page-header span.sub {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .badge-role {
+            padding: 2px 8px;
+            font-size: 11px;
+            border-radius: 999px;
+            background: #1b5e20;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-left: 6px;
+        }
+
+        /* GRID LAYOUT */
+        .grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1.4fr;
+            gap: 18px;
+        }
+
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+
+        .panel {
+            background: rgba(0, 0, 0, 0.72);
+            border-radius: 14px;
+            padding: 16px 18px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .panel-sub {
+            font-size: 11px;
+            opacity: 0.75;
+        }
+
+        .pill {
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* STATS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .stat-card {
+            background: radial-gradient(circle at top left, #43a047, #1b5e20);
+            border-radius: 10px;
+            padding: 10px 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .stat-value {
+            margin-top: 4px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .stat-foot {
+            font-size: 11px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        .stat-icon {
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            font-size: 22px;
+            opacity: 0.25;
+        }
+
+        /* QUICK ACTIONS */
+        .quick-actions {
+            margin-top: 16px;
+        }
+
+        .quick-actions h3 {
+            font-size: 13px;
+            margin: 0 0 8px;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .quick-btn {
+            font-size: 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 7px 10px;
+            text-align: left;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.02);
+            color: #f1f1f1;
+        }
+
+        .quick-btn i { margin-right: 6px; }
+
+        .quick-btn.green {
+            background: #2e7d32;
+            border-color: #4caf50;
+        }
+
+        .quick-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .quick-btn.green:hover {
+            background: #388e3c;
+        }
+
+        /* TABLES / LISTS */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        th, td {
+            padding: 6px 6px;
+            text-align: left;
+        }
+
+        th {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        tr:nth-child(even) td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .tag {
+            padding: 2px 6px;
+            border-radius: 999px;
+            font-size: 10px;
+            display: inline-block;
+        }
+
+        .tag-green  { background: rgba(76, 175, 80, 0.15);   border: 1px solid #66bb6a; }
+        .tag-yellow { background: rgba(255, 193, 7, 0.12);   border: 1px solid #ffca28; }
+        .tag-red    { background: rgba(244, 67, 54, 0.15);   border: 1px solid #ef5350; }
+        .tag-blue   { background: rgba(3, 169, 244, 0.15);   border: 1px solid #29b6f6; }
+
+        .badge-small { font-size: 10px; opacity: 0.9; }
+
+        /* FEEDBACK LIST */
+        .feedback-list {
+            list-style: none;
+            padding: 0;
+            margin: 4px 0 0;
+        }
+
+        .feedback-item {
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feedback-item:last-child { border-bottom: none; }
+
+        .feedback-meta {
+            font-size: 11px;
+            opacity: 0.85;
+        }
+
+        .feedback-text {
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .small-link {
+            font-size: 11px;
+            opacity: 0.85;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .small-link:hover { opacity: 1; }
+
+        /* ANNOUNCEMENTS */
+        .announce-textarea {
+            width: 100%;
+            min-height: 80px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 8px 10px;
+            background: rgba(0, 0, 0, 0.35);
+            color: #f1f1f1;
+            font-size: 12px;
+            resize: vertical;
+        }
+
+        .announce-btn {
+            margin-top: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: none;
+            background: #ffb300;
+            color: #000;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .announce-btn:hover { background: #ffc107; }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            opacity: 0.8;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<div class="top-nav">
+    <div class="logo-area">
+        <img src="https://pngimage.net/wp-content/uploads/2018/06/namaskar-images-png-6.png" alt="Logo">
+        <div class="logo-text">
+            <span>I'm an Indian Farmer</span>
+            <span>Admin Dashboard</span>
+        </div>
+    </div>
+    <div class="nav-links">
+        <a href="index.html"><i class="fa fa-home"></i> Home</a>
+        <a href="adminlogin.html"><i class="fa fa-lock"></i> Admin Login</a>
+        <a href="login.html"><i class="fa fa-user"></i> User Login</a>
+        <a href="logout"><i class="fa fa-sign-out"></i> Logout</a>
+    </div>
+</div>
+
+<div class="page-wrapper">
+    <div class="page-inner">
+
+        <!-- HEADER -->
+        <div class="page-header">
+            <div>
+                <h1>Welcome, Admin <span class="badge-role">Farmer Control Panel</span></h1>
+                <span class="sub">
+                    Yahaan se aap <b>registered users, logins, farmer queries aur schemes</b> sab manage kar sakte ho.
+                </span>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- LEFT : STATS + QUICK ACTION -->
+            <section class="panel">
+                <div class="panel-header">
+                    <div>
+                        <div class="panel-title">Today at a glance</div>
+                        <div class="panel-sub">Farmer accounts & activity overview</div>
+                    </div>
+                    <span class="pill"><i class="fa fa-sun-o"></i> Live snapshot</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Registered Users</div>
+                        <div class="stat-value">1,254</div>
+                        <div class="stat-foot">userlogin1 table (all farmers)</div>
+                        <i class="fa fa-users stat-icon"></i>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Logins Today</div>
+                        <div class="stat-value">87</div>
+                        <div class="stat-foot">successful login requests</div>
+                        <i class="fa fa-sign-in stat-icon"></i>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Queries Received</div>
+                        <div class="stat-value">62</div>
+                        <div class="stat-foot">help / feedback from users</div>
+                        <i class="fa fa-question-circle stat-icon"></i>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Pending Queries</div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-foot">waiting for admin reply</div>
+                        <i class="fa fa-exclamation-circle stat-icon"></i>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>Quick Actions (Admin)</h3>
+                    <div class="quick-grid">
+                        <button class="quick-btn green">
+                            <i class="fa fa-plus-circle"></i> Add / Edit Govt Scheme
+                        </button>
+                        <button class="quick-btn">
+                            <i class="fa fa-book"></i> Update Crop Guide Content
+                        </button>
+                        <button class="quick-btn">
+                            <i class="fa fa-bell-o"></i> Send Alert to Farmers
+                        </button>
+                        <button class="quick-btn">
+                            <i class="fa fa-download"></i> Export Registered Users
+                        </button>
+                        <button class="quick-btn">
+                            <i class="fa fa-shield"></i> Check Login / Security Log
+                        </button>
+                        <button class="quick-btn">
+                            <i class="fa fa-envelope-o"></i> Open Query Inbox
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT : REGISTRATIONS + LOGINS -->
+            <section class="panel">
+                <div class="panel-header">
+                    <div>
+                        <div class="panel-title">Latest Farmer Registrations</div>
+                        <div class="panel-sub">Data similar to your userlogin1 table</div>
+                    </div>
+                    <span class="pill small-link">View all farmers</span>
+                </div>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th>User Name</th>
+                        <th>Village</th>
+                        <th>Mobile</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>nikhil3037</td>
+                        <td>Solapur</td>
+                        <td>98xxxx1201</td>
+                        <td><span class="tag tag-green">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>mahesh_farm</td>
+                        <td>Nashik</td>
+                        <td>99xxxx4520</td>
+                        <td><span class="tag tag-yellow">KYC pending</span></td>
+                    </tr>
+                    <tr>
+                        <td>lata_wheat</td>
+                        <td>Indore</td>
+                        <td>95xxxx0023</td>
+                        <td><span class="tag tag-green">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>demo_user</td>
+                        <td>Test Village</td>
+                        <td>90xxxx9999</td>
+                        <td><span class="tag tag-blue">Demo only</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <br>
+
+                <div class="panel-header">
+                    <div>
+                        <div class="panel-title">Recent Logins & Activity</div>
+                        <div class="panel-sub">Last 24 hours user actions</div>
+                    </div>
+                    <span class="pill"><i class="fa fa-clock-o"></i> 24h</span>
+                </div>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Time</th>
+                        <th>Result</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>nikhil3037</td>
+                        <td>Login success & opened Farmer Dashboard</td>
+                        <td>10:12 AM</td>
+                        <td><span class="tag tag-green">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td>mahesh_farm</td>
+                        <td>Viewed PM-KISAN scheme link</td>
+                        <td>09:41 AM</td>
+                        <td><span class="tag tag-blue">Viewed</span></td>
+                    </tr>
+                    <tr>
+                        <td>demo_user</td>
+                        <td>3 invalid password attempts</td>
+                        <td>08:05 AM</td>
+                        <td><span class="tag tag-red">Alert</span></td>
+                    </tr>
+                    <tr>
+                        <td>lata_wheat</td>
+                        <td>Updated contact number</td>
+                        <td>07:58 AM</td>
+                        <td><span class="tag tag-yellow">Profile changed</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+
+        <!-- SECOND ROW : QUERIES + ANNOUNCEMENTS -->
+        <div class="grid" style="margin-top: 18px;">
+            <!-- FARMER QUERIES PANEL -->
+            <section class="panel">
+                <div class="panel-header">
+                    <div>
+                        <div class="panel-title">Farmer Queries / Support Inbox</div>
+                        <div class="panel-sub">
+                            Yahan user ke question / feedback show honge. Future me aap
+                            isse <b>queries</b> table se connect kar sakte ho.
+                        </div>
+                    </div>
+                    <span class="pill small-link">Open full inbox</span>
+                </div>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Query ID</th>
+                        <th>User</th>
+                        <th>Subject</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>#Q1021</td>
+                        <td>ramesh_patil</td>
+                        <td>Wheat mein fertilizer dose?</td>
+                        <td><span class="tag tag-yellow">Waiting reply</span></td>
+                    </tr>
+                    <tr>
+                        <td>#Q1019</td>
+                        <td>seema_rice</td>
+                        <td>PM Fasal Bima claim steps</td>
+                        <td><span class="tag tag-green">Answered</span></td>
+                    </tr>
+                    <tr>
+                        <td>#Q1015</td>
+                        <td>akash_orange</td>
+                        <td>Market price not updating</td>
+                        <td><span class="tag tag-red">High priority</span></td>
+                    </tr>
+                    <tr>
+                        <td>#Q1008</td>
+                        <td>rahul_cotton</td>
+                        <td>Soil test center address</td>
+                        <td><span class="tag tag-blue">Info sent</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <p style="margin-top: 8px; font-size: 11px; opacity: 0.9;">
+                    <span class="small-link"><i class="fa fa-reply"></i> Reply to selected query</span> ·
+                    <span class="small-link"><i class="fa fa-archive"></i> Mark as resolved</span>
+                </p>
+
+                <ul class="feedback-list">
+                    <li class="feedback-item">
+                        <div class="feedback-meta">
+                            <strong>Sample reply preview</strong> • For: <b>#Q1021</b>
+                        </div>
+                        <div class="feedback-text">
+                            "Wheat ke liye recommended urea dose 120 kg/acre hai.
+                            Application 3 splits me karein – sowing, tillering & heading stage."
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- ADMIN ANNOUNCEMENTS PANEL -->
+            <section class="panel">
+                <div class="panel-header">
+                    <div>
+                        <div class="panel-title">Admin Announcements & Site Updates</div>
+                        <div class="panel-sub">
